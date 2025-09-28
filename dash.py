@@ -68,9 +68,20 @@ alcohol = st.slider("Alcohol Consumption (drinks/week)", 0, 20, 1)
 heart_rate = st.slider("Heart Rate (bpm)", 40, 120, 72)
 therapy = st.slider("Therapy Sessions (per month)", 0, 10, 0)
 diet = st.slider("Diet Quality (1-10)", 1, 10, 5)
-smoking = st.selectbox("Smoking", [0, 1])  # 0 = No, 1 = Yes
-medication = st.selectbox("Medication", [0, 1])
-family_history = st.selectbox("Family History of Anxiety", [0, 1])
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    smoking = st.checkbox("Smoking") 
+    smoking = 1 if smoking else 0    
+
+with col2:
+    medication = st.checkbox("Medication")
+    medication = 1 if medication else 0
+
+with col3:
+    family_history = st.checkbox("Family History of Anxiety")
+    family_history = 1 if family_history else 0
+
 
 # Arrange features in same order as training
 input_data = pd.DataFrame([[
@@ -98,4 +109,5 @@ st.markdown(
     </div>
     """,
     unsafe_allow_html=True
+
 )
